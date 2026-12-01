@@ -19,15 +19,9 @@ if not SECRET_KEY:
             'Set DJANGO_SECRET_KEY when DJANGO_DEBUG is false.'
         )
     SECRET_KEY = 'django-insecure-local-development-only-change-before-deployment'
-ALLOWED_HOSTS = [
-    host
-    for host in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver, 34.185.128.73, coderr-backend.gerd-loedige.de'
-    ).split(',')
-    if host
-]
+ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', default='localhost,127.0.0.1,testserver').split(',')
 
-CORS_ALLOWED_ORIGINS = os.getenv('CORS_ALLOWED_ORIGINS', default='http://localhost:8000').split(',')
+CORS_ALLOWED_ORIGINS = os.environ.get('CORS_ALLOWED_ORIGINS', default='http://localhost:8000').split(',')
 CORS_ALLOW_ALL_ORIGINS = True
 
 INSTALLED_APPS = [

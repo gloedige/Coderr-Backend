@@ -231,3 +231,6 @@ api-doku.html
 # md-files
 .github/
 .vscode/
+
+# scirpts
+scripts/

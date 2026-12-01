@@ -22,7 +22,7 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = [
     host
     for host in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver'
+        'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver, 34.185.128.73, coderr-backend.gerd-loedige.de'
     ).split(',')
     if host
 ]
@@ -103,6 +103,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+STATIC_ROOT = '/var/www/coderr-backend/static/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

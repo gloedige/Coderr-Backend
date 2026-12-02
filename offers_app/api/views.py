@@ -60,15 +60,15 @@ class OfferViewSet(viewsets.ModelViewSet):
     def apply_filters(self, queryset):
         """Apply creator, minimum price, maximum delivery time, and search filters."""
         params = self.request.query_params
-        if 'creator_id' in params:
+        if params.get('creator_id', '').strip():
             queryset = queryset.filter(user_id=self.parse_positive_integer('creator_id'))
-        if 'min_price' in params:
+        if params.get('min_price', '').strip():
             minimum = self.parse_decimal('min_price')
             queryset = with_minimum_price(queryset).filter(_minimum_price__gte=minimum)
-        if 'max_delivery_time' in params:
+        if params.get('max_delivery_time', '').strip():
             days = self.parse_positive_integer('max_delivery_time', allow_zero=True)
             queryset = queryset.filter(details__delivery_time_in_days__lte=days).distinct()
-        if 'search' in params:
+        if params.get('search', '').strip():
             term = params['search']
             queryset = queryset.filter(Q(title__icontains=term) | Q(description__icontains=term))
         return queryset

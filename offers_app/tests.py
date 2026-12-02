@@ -477,3 +477,8 @@ class OfferEndpointTests(TestCase):
         """Test that the offer list handles empty query parameter values gracefully."""
         response = self.client.get('/api/offers/', {'creator_id': '', 'min_price': '', 'max_delivery_time': '', 'search': ''})
         self.assertEqual(response.status_code, 200)
+
+    def test_offer_list_with_empty_ordering_value(self):
+        """Test that the offer list handles empty ordering query parameter gracefully."""
+        response = self.client.get('/api/offers/', {'ordering': ''})
+        self.assertEqual(response.status_code, 200)

@@ -472,3 +472,8 @@ class OfferEndpointTests(TestCase):
         for case in cases:
             with self.subTest(target=case[0]):
                 self.assert_safe_500(case)
+
+    def test_offer_list_with_empty_value(self):
+        """Test that the offer list handles empty query parameter values gracefully."""
+        response = self.client.get('/api/offers/', {'creator_id': '', 'min_price': '', 'max_delivery_time': '', 'search': ''})
+        self.assertEqual(response.status_code, 200)

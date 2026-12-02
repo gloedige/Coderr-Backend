@@ -75,7 +75,7 @@ class OfferViewSet(viewsets.ModelViewSet):
 
     def apply_ordering(self, queryset):
         """Order by the requested field (default newest first) with pk as tiebreaker."""
-        ordering = self.request.query_params.get('ordering', '-updated_at')
+        ordering = self.request.query_params.get('ordering', '').strip() or '-updated_at'
         if ordering not in OFFER_ORDERINGS:
             raise ValidationError({'ordering': 'Unsupported ordering value.'})
         if ordering.lstrip('-') == 'min_price':
